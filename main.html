@@ -1,0 +1,105 @@
+// Food Donation System - UI + CI/CD Starter Project
+// Stack: React + Tailwind + GitHub Actions
+
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { HeartHandshake, PackageCheck, UserRound } from "lucide-react";
+
+export default function FoodDonationApp() {
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-orange-50 to-green-50 p-6">
+      <div className="max-w-6xl mx-auto">
+        <header className="text-center mb-10">
+          <h1 className="text-5xl font-bold text-green-700 mb-3">Food Donation System</h1>
+          <p className="text-lg text-gray-600">Connect donors with NGOs and reduce food waste</p>
+        </header>
+
+        <Tabs defaultValue="donor" className="w-full">
+          <TabsList className="grid grid-cols-3 mb-6">
+            <TabsTrigger value="donor">Donor</TabsTrigger>
+            <TabsTrigger value="ngo">NGO</TabsTrigger>
+            <TabsTrigger value="admin">Admin</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="donor">
+            <Card className="rounded-2xl shadow-xl">
+              <CardContent className="p-6 space-y-4">
+                <div className="flex items-center gap-3 text-green-700 text-2xl font-semibold">
+                  <HeartHandshake /> Donate Food
+                </div>
+                <Input placeholder="Donor Name" />
+                <Input placeholder="Food Item" />
+                <Input placeholder="Quantity" />
+                <Input placeholder="Pickup Address" />
+                <Button className="w-full bg-green-600 hover:bg-green-700">Submit Donation</Button>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="ngo">
+            <Card className="rounded-2xl shadow-xl">
+              <CardContent className="p-6 space-y-4">
+                <div className="flex items-center gap-3 text-orange-600 text-2xl font-semibold">
+                  <PackageCheck /> Available Donations
+                </div>
+                <div className="p-4 border rounded-xl bg-gray-50">
+                  <p><strong>Donor:</strong> ABC Hotel</p>
+                  <p><strong>Food:</strong> 20 Meal Packs</p>
+                  <p><strong>Location:</strong> Pune</p>
+                  <Button className="mt-3 bg-orange-500 hover:bg-orange-600">Accept Donation</Button>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="admin">
+            <Card className="rounded-2xl shadow-xl">
+              <CardContent className="p-6 space-y-4">
+                <div className="flex items-center gap-3 text-blue-700 text-2xl font-semibold">
+                  <UserRound /> Admin Dashboard
+                </div>
+                <div className="grid grid-cols-3 gap-4">
+                  <div className="p-4 rounded-xl bg-green-100">Total Donations: 120</div>
+                  <div className="p-4 rounded-xl bg-orange-100">Pending Requests: 15</div>
+                  <div className="p-4 rounded-xl bg-blue-100">NGOs Registered: 32</div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
+      </div>
+    </div>
+  );
+}
+
+/* GitHub Actions CI/CD Workflow: .github/workflows/deploy.yml
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Run Build
+        run: npm run build
+
+      - name: Deploy to Vercel
+        run: npm install -g vercel && vercel --prod --token=${{ secrets.VERCEL_TOKEN }}
+*/
